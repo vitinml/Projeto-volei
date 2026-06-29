@@ -1,7 +1,7 @@
 {
-  "name": "inventpro",
+  "name": "volleypro",
   "version": "1.0.0",
-  "description": "Sistema de controle de estoque InventPro",
+  "description": "Sistema de controle de estoque VolleyPro",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"

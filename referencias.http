@@ -1,75 +1,76 @@
 @baseUrl = http://localhost:3000
 
-
-POST http://localhost:3000/api/inventario
+POST {{baseUrl}}/api/atletas
 Content-Type: application/json
 
 {
-    "nome": "Motor Falcon 500",
-    "fabricante": "VEX",
-    "quantidade_atual": 3,
-    "quantidade_min": 2,
-    "localizacao": "Bancada B"
+    "nome": "Yoandy Leal",
+    "posicao": "Ponteiro",
+    "camisa": 9,
+    "pontos_ataque": 38,
+    "erros_ataque": 4,
+    "eficiencia_saque": "82%",
+    "localizacao_quadra": "Zona 4"
 }
 
 ###
 
-GET http://localhost:3000/api/inventario
+GET {{baseUrl}}/api/atletas
 
 ###
 
-GET http://localhost:3000/api/inventario/7
+GET {{baseUrl}}/api/atletas/1
 
 ###
 
-PUT http://localhost:3000/api/inventario/7
+PUT {{baseUrl}}/api/atletas/1
 Content-Type: application/json
 
 {
-    "nome": "Motor Falcon 500 V2",
-    "fabricante": "VEX Robotics",
-    "quantidade_atual": 12,
-    "quantidade_min": 2,
-    "localizacao": "Bancada B"
+    "nome": "Douglas Souza",
+    "posicao": "Ponteiro",
+    "camisa": 14,
+    "pontos_ataque": 48,
+    "erros_ataque": 6,
+    "eficiencia_saque": "88%",
+    "localizacao_quadra": "Zona 4"
 }
 
 ###
 
-DELETE http://localhost:3000/api/inventario/7
+DELETE {{baseUrl}}/api/atletas/2
 
 ###
 
-POST http://localhost:3000/login
+POST {{baseUrl}}/login
 Content-Type: application/json
 
 {
-    "email": "admin@inventpro.com",
+    "email": "tecnico@volleypro.com",
     "senha": "senhaCriptografada"
 }
 
 ###
 
-POST http://localhost:3000/usuarios
+POST {{baseUrl}}/usuarios
 Content-Type: application/json
 
 {
-    "nome": "Fylipe Denazio",
-    "email": "fylipe@inventpro.com",
-    "senha": "password123",
-    "perfil": "administrador"
+    "nome": "Roberley Leonaldo",
+    "email": "auxiliar@volleypro.com",
+    "senha": "senhaSegura123",
+    "perfil": "AUXILIAR_TECNICO"
 }
 
 ###
 
-GET http://localhost:3000/produtos
 
-###
-
-POST http://localhost:3000/movimentacoes
+POST {{baseUrl}}/movimentacoes
 Content-Type: application/json
 
 {
-    "tipo": "Entrada",
-    "quantidade": 15,
-    "id_produto": 5
+    "id_atleta": 1,
+    "tipo_acao": "ATAQUE",
+    "resultado": "Ponto",
+    "quantidade": 1
 }

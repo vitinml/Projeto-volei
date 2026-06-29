@@ -1,84 +1,58 @@
-# InventPro — API de Controle de Estoque
+# VolleyPro — API de Análise de Desempenho e Scout de Voleibol
 
 ## Stack
 | Camada | Tecnologia |
 |---|---|
-| Back-end | Node.js + Express |
-| Banco de dados | MySQL |
-| Autenticação | JWT |
-| Criptografia de senha | bcrypt |
+| Back-end | Java 17+ / Spring Boot 3.x |
+| Banco de dados | PostgreSQL (ou MySQL) |
+| Autenticação | JWT (JSON Web Token) |
+| Criptografia de senha | BCrypt |
+| Gerenciador de Dependências | Maven (`pom.xml`) |
 
-## Como rodar
+## Como rodar a aplicação
 
-```bash
-
-npm install
-
-
-cp .env.example .env
-
-npm start
-
+### RF01 - Login
 ```
 
-## Rotas da API
-
-| Método | Rota | RF | Autenticação |
-|---|---|---|---|
-| POST | /login | RF01 | ❌ |
-| POST | /usuarios | RF02 | ❌ |
-| GET | /usuarios | RF02 | Admin |
-| POST | /produtos | RF03 | ✅ |
-| GET | /produtos | RF06 | ✅ |
-| GET | /produtos/:id | RF06 | ✅ |
-| PUT | /produtos/:id | — | ✅ |
-| DELETE | /produtos/:id | RF08 | Admin |
-| POST | /movimentacoes | RF04/RF05 | ✅ |
-| GET | /movimentacoes | RF07 | ✅ |
-
-## Exemplos de uso no Postman
-
-### RF01 — Login
-```
 POST /login
-{ "email": "admin@email.com", "senha": "123456" }
+{ 
+  "email": "tecnico@volleypro.com", 
+  "senha": "senhaCriptografada" 
+}
+```
+### RF02 - Cadastro de Analista de Scout
 ```
 
-### RF02 — Cadastro de Usuário
-```
 POST /usuarios
-{ "nome": "Fylipe", "email": "fylipe@email.com", "senha": "123456", "perfil": "administrador" }
+{ 
+  "nome": "Bernardinho", 
+  "email": "bernardo@email.com", 
+  "senha": "123456", 
+  "perfil": "TREINADOR_PRINCIPAL" 
+}
+```
+### RF03 - Cadastrar Atleta no Elenco
 ```
 
-### RF03 — Cadastro de Produto
+POST /api/inventario
+{ 
+  "nome": "Douglas Souza", 
+  "posicao": "Ponteiro", 
+  "camisa": 14, 
+  "pontos_ataque": 45, 
+  "erros_ataque": 5, 
+  "eficiencia_saque": "85%", 
+  "localizacao_quadra": "Zona 4" 
+}
 ```
-POST /produtos   (Authorization: Bearer <token>)
-{ "nome": "Parafuso M6", "codigo": "PAR-001", "quantidade": 100, "preco": 0.50 }
-```
-
-### RF04 — Entrada de Produto
-```
-POST /movimentacoes   (Authorization: Bearer <token>)
-{ "id_produto": 1, "tipo": "entrada", "quantidade": 50 }
-```
-
-### RF05 — Saída de Produto
-```
-POST /movimentacoes   (Authorization: Bearer <token>)
-{ "id_produto": 1, "tipo": "saida", "quantidade": 10 }
+### RF04/05 - Registrar Ação de Jogo
 ```
 
-### RF06 — Consulta de Estoque
-```
-GET /produtos   (Authorization: Bearer <token>)
-```
-
-### RF07 — Relatório de Movimentações
-```
-GET /movimentacoes?data_inicio=2026-01-01&data_fim=2026-12-31   (Authorization: Bearer <token>)
-```
-
-### RF08 — Excluir Produto (admin)
-```
-DELETE /produtos/1   (Authorization: Bearer <token do admin>)
+POST /movimentacoes
+{ 
+  "id_atleta": 1, 
+  "tipo_acao": "ATAQUE", 
+  "resultado": "PONTO", 
+  "quantidade": 1 
+}
 ```
